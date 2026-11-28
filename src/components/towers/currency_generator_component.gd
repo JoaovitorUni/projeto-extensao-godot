@@ -1,41 +1,32 @@
 extends Node2D
 class_name CurrencyGeneratorComponent
 
-@export var data: GeneratorTowerData
 @export var currency_scene: PackedScene
 
-var _timer: Timer
 @onready var _spawn_area_node: Area2D = $GeneratorSpawnArea
 @onready var _collision_shape_node: CollisionShape2D = $GeneratorSpawnArea/CollisionShape2D
 
-func _ready() -> void:
-	if not data and get_parent() and "data" in get_parent():
-		data = get_parent().get("data") as GeneratorTowerData
-	assert(data != null, "Não foi possível carregar o recurso. Verifique se a propriedade 'data' (GeneratorTowerData) foi informada.")
-	assert(currency_scene != null, "Não foi possível carregar o recurso. Verifique se a propriedade 'currency_scene' foi informada.")
+var _currency_value: int = 0
+var _is_initialized: bool = false
 
-	_setup_timer()
+func _ready() -> void:
+	assert(currency_scene != null, "CurrencyGeneratorComponent: 'currency_scene' não foi informada.")
+	assert(_spawn_area_node != null and _collision_shape_node != null, "CurrencyGeneratorComponent: 'GeneratorSpawnArea' e 'CollisionShape2D' são obrigatórios.")
+
+func setup(currency_value: int) -> void:
+	assert(currency_value > 0, "CurrencyGeneratorComponent: 'currency_value' deve ser maior que zero.")
+	_currency_value = currency_value
+	_is_initialized = true
 
 func generate_currency() -> void:
-	var value := data.currency_value
-	GameEvents.currency_generated.emit(value)
-	_spawn_collectable(value)
-
-func _setup_timer() -> void:
-	_timer = Timer.new()
-	_timer.name = "GeneratorTimer"
-	_timer.wait_time = data.generation_interval
-	_timer.autostart = true
-	_timer.timeout.connect(_on_timer_timeout)
-	add_child(_timer)
-
-func _on_timer_timeout() -> void:
-	generate_currency()
+	assert(_is_initialized, "CurrencyGeneratorComponent: chame setup() antes de generate_currency().")
+	GameEvents.currency_generated.emit(_currency_value)
+	_spawn_collectable(_currency_value)
 
 func _spawn_collectable(value: int) -> void:
 	var currency_instance := currency_scene.instantiate() as Currency
-	if get_parent():
-		currency_instance.name = "Currency_%s" % get_parent().name
+	if owner:
+		currency_instance.name = "Currency_%s" % owner.name
 
 	GameLayers.add_child_overlay(currency_instance)
 
@@ -43,7 +34,6 @@ func _spawn_collectable(value: int) -> void:
 	var target_global_pos := _spawn_area_node.to_global(local_spawn_pos)
 
 	currency_instance.global_position = global_position
-
 	currency_instance.set("fall_speed", 0.0)
 	currency_instance.setup(global_position, target_global_pos.y)
 
