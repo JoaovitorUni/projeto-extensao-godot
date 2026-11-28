@@ -1,9 +1,38 @@
 [gd_scene format=3 uid="uid://ddl3eenx0epdb"]
 
 [ext_resource type="Script" uid="uid://ckxddjrgk7vwk" path="res://src/towers/shooters/projectiles/basic_projectile.gd" id="1_ff24i"]
-[ext_resource type="Texture2D" uid="uid://cuqvohn8mowxm" path="res://assets/sprites/basic_projectile.png" id="1_vub0n"]
 [ext_resource type="Script" uid="uid://nk8x1jkqivyh" path="res://src/components/movement/linear_movement_component.gd" id="2_ff24i"]
+[ext_resource type="Texture2D" uid="uid://dmdxb4iem41fy" path="res://assets/sprites/towers/projectile-animation.png" id="2_i0kk5"]
 [ext_resource type="Script" uid="uid://c0431n4brpq6r" path="res://src/components/combat/hitbox_component.gd" id="3_i0kk5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgw7k"]
+atlas = ExtResource("2_i0kk5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onhhl"]
+atlas = ExtResource("2_i0kk5")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bghwy"]
+atlas = ExtResource("2_i0kk5")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rmc8u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgw7k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onhhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bghwy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fgw7k"]
 size = Vector2(16, 16)
@@ -11,8 +40,9 @@ size = Vector2(16, 16)
 [node name="BasicProjectile" type="Node2D" unique_id=254833514]
 script = ExtResource("1_ff24i")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=851270053]
-texture = ExtResource("1_vub0n")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834249263]
+sprite_frames = SubResource("SpriteFrames_rmc8u")
+frame_progress = 0.5090972
 
 [node name="LinearMovementComponent" type="Node" parent="." unique_id=398665514 node_paths=PackedStringArray("target_node")]
 unique_name_in_owner = true

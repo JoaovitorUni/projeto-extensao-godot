@@ -43,13 +43,20 @@ func _on_timer_timeout() -> void:
 	_timer.start()
 
 func _get_currency_scene_size() -> Vector2:
-	var currency = currency_scene.instantiate()
-	var sprite = currency.get_node_or_null("Sprite2D") as Sprite2D
-	currency.queue_free()
+	assert(currency_scene != null, "CurrencySpawner: 'currency_scene' não configurada.")
 
+	var currency = currency_scene.instantiate()
+	var animated_sprite := currency.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+
+	assert(animated_sprite != null and animated_sprite.sprite_frames != null, "CurrencySpawner: 'AnimatedSprite2D' ou 'SpriteFrames' ausente.")
+
+	var frame_texture: Texture2D = animated_sprite.sprite_frames.get_frame_texture(animated_sprite.animation, 0)
 	var currency_size = Vector2.ZERO
-	if sprite and sprite.texture:
-		currency_size = sprite.texture.get_size() * sprite.scale
+
+	if frame_texture:
+		currency_size = frame_texture.get_size() * currency.scale.abs()
+
+	currency.queue_free()
 	return currency_size
 
 func _get_adjusted_target_area() -> Rect2:

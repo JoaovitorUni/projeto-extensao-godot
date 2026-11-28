@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bcxcapnbqah84" path="res://src/enemies/definitions/enemy_data.gd" id="1_enemydata"]
 [ext_resource type="PackedScene" uid="uid://dnf6wm2bhov0e" path="res://src/enemies/basic_enemy/basic_enemy.tscn" id="1_xem74"]
-[ext_resource type="Texture2D" uid="uid://c8wfnredt3r4d" path="res://assets/sprites/tower_placeholder.png" id="3_2i42q"]
+[ext_resource type="Texture2D" uid="uid://b6do5ie0758pu" path="res://assets/sprites/enemies/basic-enemy.png" id="3_2i42q"]
 
 [resource]
 script = ExtResource("1_enemydata")
@@ -11,4 +11,5 @@ scene = ExtResource("1_xem74")
 spawn_cost = 3
 max_health = 70.0
 move_speed = 15.0
+attack_range = 12.0
 texture = ExtResource("3_2i42q")

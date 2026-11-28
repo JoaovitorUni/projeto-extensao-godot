@@ -1,9 +1,201 @@
 [gd_scene format=3 uid="uid://dd1hmbijtq8kh"]
 
 [ext_resource type="Script" uid="uid://wktxxupwnamx" path="res://src/towers/generator/generator_tower.gd" id="1_gentower"]
+[ext_resource type="Texture2D" uid="uid://bfbfxarqer0ut" path="res://assets/sprites/towers/generator-generate.png" id="2_b5g6y"]
 [ext_resource type="Script" uid="uid://c1rph0quq502h" path="res://src/components/towers/currency_generator_component.gd" id="2_gencmp"]
+[ext_resource type="Script" uid="uid://bq0285rpia4b7" path="res://src/components/combat/cooldown_component.gd" id="2_nxwmu"]
 [ext_resource type="PackedScene" uid="uid://dib7udbsyklcn" path="res://src/levels/money_spawner/currency/currency.tscn" id="3_curscene"]
-[ext_resource type="Texture2D" uid="uid://c8wfnredt3r4d" path="res://assets/sprites/tower_placeholder.png" id="4_sprplace"]
+[ext_resource type="Texture2D" uid="uid://jwkhhaalica3" path="res://assets/sprites/towers/generator-idle.png" id="3_nxwmu"]
+
+[sub_resource type="Animation" id="Animation_nxwmu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+
+[sub_resource type="Animation" id="Animation_quav0"]
+resource_name = "generate_anim"
+length = 0.6
+step = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"generate"]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.42),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_generate_callback"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_b5g6y"]
+resource_name = "idle_anim"
+length = 1.2
+loop_mode = 1
+step = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nxwmu"]
+_data = {
+&"RESET": SubResource("Animation_nxwmu"),
+&"generate_anim": SubResource("Animation_quav0"),
+&"idle_anim": SubResource("Animation_b5g6y")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quav0"]
+atlas = ExtResource("2_b5g6y")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ok7ac"]
+atlas = ExtResource("2_b5g6y")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlx6b"]
+atlas = ExtResource("2_b5g6y")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agpwn"]
+atlas = ExtResource("2_b5g6y")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iypt2"]
+atlas = ExtResource("3_nxwmu")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82t5c"]
+atlas = ExtResource("3_nxwmu")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5e8jc"]
+atlas = ExtResource("3_nxwmu")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lfby"]
+atlas = ExtResource("3_nxwmu")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8dma8"]
+atlas = ExtResource("3_nxwmu")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igrf6"]
+atlas = ExtResource("3_nxwmu")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l6ynq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quav0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ok7ac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlx6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agpwn")
+}],
+"loop": false,
+"name": &"generate",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iypt2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82t5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5e8jc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lfby")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8dma8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igrf6")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pjno"]
 size = Vector2(40, 0)
@@ -11,13 +203,20 @@ size = Vector2(40, 0)
 [node name="GeneratorTower" type="Node2D" unique_id=39043973]
 script = ExtResource("1_gentower")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1194715713]
-texture = ExtResource("4_sprplace")
+[node name="CooldownComponent" type="Node" parent="." unique_id=1574389810]
+script = ExtResource("2_nxwmu")
+metadata/_custom_type_script = "uid://bq0285rpia4b7"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=249302580]
+libraries/ = SubResource("AnimationLibrary_nxwmu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=109566663]
+sprite_frames = SubResource("SpriteFrames_l6ynq")
+animation = &"idle"
 
 [node name="CurrencyGeneratorComponent" type="Node2D" parent="." unique_id=1513892319]
 script = ExtResource("2_gencmp")
 currency_scene = ExtResource("3_curscene")
-debug = true
 
 [node name="GeneratorSpawnArea" type="Area2D" parent="CurrencyGeneratorComponent" unique_id=1408541771]
 
