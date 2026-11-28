@@ -1,8 +1,44 @@
 [gd_scene format=3 uid="uid://dib7udbsyklcn"]
 
 [ext_resource type="Script" uid="uid://baqsreadhvvxd" path="res://src/levels/money_spawner/currency/currency.gd" id="1_6lcsy"]
-[ext_resource type="Texture2D" uid="uid://si7e4ajkmdou" path="res://assets/sprites/money.png" id="2_wricm"]
+[ext_resource type="Texture2D" uid="uid://xepa5sv5cbeb" path="res://assets/levels/currency-idle.png" id="2_6lcsy"]
 [ext_resource type="Script" uid="uid://buylwhgjfxkt7" path="res://src/levels/money_spawner/currency/currency_area.gd" id="3_wlsgi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lcsy"]
+atlas = ExtResource("2_6lcsy")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wricm"]
+atlas = ExtResource("2_6lcsy")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlsgi"]
+atlas = ExtResource("2_6lcsy")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukmhj"]
+atlas = ExtResource("2_6lcsy")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4xsp0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6lcsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wricm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlsgi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukmhj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ukmhj"]
 size = Vector2(32, 32)
@@ -10,8 +46,11 @@ size = Vector2(32, 32)
 [node name="Currency" type="Node2D" unique_id=1477004105]
 script = ExtResource("1_6lcsy")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=298031687]
-texture = ExtResource("2_wricm")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=238778082]
+sprite_frames = SubResource("SpriteFrames_4xsp0")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.40265954
 
 [node name="Area2D" type="Area2D" parent="." unique_id=334390856]
 script = ExtResource("3_wlsgi")
