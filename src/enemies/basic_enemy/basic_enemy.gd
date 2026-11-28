@@ -25,10 +25,19 @@ func _ready() -> void:
 	attack_component.configure(data.attack_power, data.attack_interval)
 	attack_component.set_attack_range(data.attack_range)
 	attack_component.faction = GameLayers.Faction.ENEMY
-	attack_component.target_acquired.connect(movement_component.pause)
-	attack_component.target_lost.connect(movement_component.resume)
+	attack_component.target_acquired.connect(_on_target_acquired)
+	attack_component.target_lost.connect(_on_target_lost)
 
 	GameEvents.enemy_spawned.emit(self)	
+	anim_player.play("walk_anim")
+
+func _on_target_acquired() -> void:
+	movement_component.pause()
+	anim_player.play("attack_anim")
+	print("a")
+
+func _on_target_lost() -> void:
+	movement_component.resume()
 	anim_player.play("walk_anim")
 
 func _on_died() -> void:
