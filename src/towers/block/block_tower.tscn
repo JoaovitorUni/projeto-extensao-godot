@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://c73s3eggghrt5"]
+
+[ext_resource type="Script" uid="uid://dpdh1qc0w5xju" path="res://src/components/combat/health_component.gd" id="1_6mwjl"]
+[ext_resource type="Script" uid="uid://dguytwam0qs27" path="res://src/towers/block/block_tower.gd" id="1_sckg0"]
+[ext_resource type="Script" uid="uid://6vv3q7qnihe6" path="res://src/components/combat/hurtbox_component.gd" id="2_sckg0"]
+[ext_resource type="Texture2D" uid="uid://cmx7dathdkeup" path="res://assets/sprites/towers/block-idle.png" id="3_x83j3"]
+
+[sub_resource type="Animation" id="Animation_s8y07"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+
+[sub_resource type="Animation" id="Animation_x83j3"]
+resource_name = "idle_anim"
+length = 2.3333502
+loop_mode = 1
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s8y07"]
+_data = {
+&"RESET": SubResource("Animation_s8y07"),
+&"idle_anim": SubResource("Animation_x83j3")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8y07"]
+atlas = ExtResource("3_x83j3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekgoc"]
+atlas = ExtResource("3_x83j3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1umq"]
+atlas = ExtResource("3_x83j3")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6bmdx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8y07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekgoc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1umq")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x83j3"]
+size = Vector2(25, 32)
+
+[node name="BlockTower" type="Node2D" unique_id=102514058]
+script = ExtResource("1_sckg0")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=510603695]
+unique_name_in_owner = true
+script = ExtResource("1_6mwjl")
+max_health = 0.0
+metadata/_custom_type_script = "uid://dpdh1qc0w5xju"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=402034852]
+root_node = NodePath("../AnimatedSprite2D")
+libraries/ = SubResource("AnimationLibrary_s8y07")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1470585011]
+sprite_frames = SubResource("SpriteFrames_6bmdx")
+animation = &"idle"
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=171358485]
+unique_name_in_owner = true
+script = ExtResource("2_sckg0")
+metadata/_custom_type_script = "uid://6vv3q7qnihe6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=37432121]
+position = Vector2(-2.5, 0)
+shape = SubResource("RectangleShape2D_x83j3")

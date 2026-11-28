@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockTowerData" format=3 uid="uid://mwo5p7byy6fx"]
+
+[ext_resource type="Script" uid="uid://dcrh16j3nh5jl" path="res://src/towers/definitions/block_tower_data.gd" id="1_4nw0u"]
+[ext_resource type="PackedScene" uid="uid://c73s3eggghrt5" path="res://src/towers/block/block_tower.tscn" id="1_rjv37"]
+[ext_resource type="Texture2D" uid="uid://crxvyaiuuc6jk" path="res://assets/sprites/seeds/seed-block.png" id="3_i47qu"]
+[ext_resource type="Texture2D" uid="uid://bens0lvvtch2t" path="res://assets/sprites/towers/block-plant.png" id="4_4na5y"]
+
+[resource]
+script = ExtResource("1_4nw0u")
+name = "Block Tower"
+max_health = 150.0
+scene = ExtResource("1_rjv37")
+cost = 50
+texture = ExtResource("4_4na5y")
+slot_texture = ExtResource("3_i47qu")
+metadata/_custom_type_script = "uid://dcrh16j3nh5jl"
