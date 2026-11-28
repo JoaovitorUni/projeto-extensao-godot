@@ -1,24 +1,119 @@
 [gd_scene format=3 uid="uid://dnf6wm2bhov0e"]
 
 [ext_resource type="Script" uid="uid://bt1c5hsbaiebe" path="res://src/enemies/basic_enemy/basic_enemy.gd" id="1_basic_enemy"]
-[ext_resource type="Texture2D" uid="uid://c8wfnredt3r4d" path="res://assets/sprites/tower_placeholder.png" id="2_1trsv"]
 [ext_resource type="Script" uid="uid://dpdh1qc0w5xju" path="res://src/components/combat/health_component.gd" id="2_qhl5d"]
 [ext_resource type="Script" uid="uid://nk8x1jkqivyh" path="res://src/components/movement/linear_movement_component.gd" id="3_8n1jy"]
 [ext_resource type="Script" uid="uid://c8wgejtq2j4rq" path="res://src/components/combat/attack_component.gd" id="4_seylv"]
 [ext_resource type="Script" uid="uid://6vv3q7qnihe6" path="res://src/components/combat/hurtbox_component.gd" id="5_1q8fn"]
+[ext_resource type="Texture2D" uid="uid://buj17x0n7ke8d" path="res://assets/sprites/enemies/basic-enemy-walk.png" id="6_1trsv"]
+
+[sub_resource type="Animation" id="Animation_1trsv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+
+[sub_resource type="Animation" id="Animation_rc8pw"]
+resource_name = "walk_anim"
+length = 0.666
+loop_mode = 1
+step = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.333, 0.499),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_um3ww"]
+_data = {
+&"RESET": SubResource("Animation_1trsv"),
+&"walk_anim": SubResource("Animation_rc8pw")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rc8pw"]
+atlas = ExtResource("6_1trsv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_um3ww"]
+atlas = ExtResource("6_1trsv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyhfg"]
+atlas = ExtResource("6_1trsv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mo7tw"]
+atlas = ExtResource("6_1trsv")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_devax"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rc8pw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_um3ww")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyhfg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mo7tw")
+}],
+"loop": false,
+"name": &"walk",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1q8fn"]
 size = Vector2(2, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1trsv"]
-size = Vector2(32, 32)
+size = Vector2(28, 32)
 
 [node name="BasicEnemy" type="Node2D" unique_id=576892302]
 script = ExtResource("1_basic_enemy")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=757802549]
-unique_name_in_owner = true
-texture = ExtResource("2_1trsv")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=816064668]
 unique_name_in_owner = true
@@ -30,6 +125,14 @@ metadata/_custom_type_script = "uid://dpdh1qc0w5xju"
 unique_name_in_owner = true
 script = ExtResource("3_8n1jy")
 metadata/_custom_type_script = "uid://nk8x1jkqivyh"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1251974525]
+root_node = NodePath("../HurtboxComponent/CollisionShape2D")
+libraries/ = SubResource("AnimationLibrary_um3ww")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2138786222]
+sprite_frames = SubResource("SpriteFrames_devax")
+animation = &"walk"
 
 [node name="AttackComponent" type="Area2D" parent="." unique_id=1628118544]
 unique_name_in_owner = true
@@ -47,4 +150,5 @@ faction = 1
 metadata/_custom_type_script = "uid://6vv3q7qnihe6"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1197548355]
+position = Vector2(-2, 0)
 shape = SubResource("RectangleShape2D_1trsv")

@@ -3,7 +3,7 @@ class_name BasicEnemy
 
 @export var data: EnemyData
 
-@onready var sprite: Sprite2D = %Sprite2D
+@onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var health_component: HealthComponent = %HealthComponent
 @onready var movement_component: LinearMovementComponent = %LinearMovementComponent
 @onready var attack_component: AttackComponent = %AttackComponent
@@ -11,8 +11,6 @@ class_name BasicEnemy
 
 func _ready() -> void:
 	assert(data != null, "Não foi possível carregar o recurso. Verifique se a propriedade 'data' (EnemyData) foi informada.")
-
-	sprite.texture = data.texture
 
 	health_component.initialize(data.max_health)
 	health_component.died.connect(_on_died)
@@ -30,7 +28,8 @@ func _ready() -> void:
 	attack_component.target_acquired.connect(movement_component.pause)
 	attack_component.target_lost.connect(movement_component.resume)
 
-	GameEvents.enemy_spawned.emit(self)
+	GameEvents.enemy_spawned.emit(self)	
+	anim_player.play("walk_anim")
 
 func _on_died() -> void:
 	hurtbox_component.set_deferred("monitorable", false)
