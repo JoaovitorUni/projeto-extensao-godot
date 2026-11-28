@@ -34,7 +34,6 @@ func _ready() -> void:
 func _on_target_acquired() -> void:
 	movement_component.pause()
 	anim_player.play("attack_anim")
-	print("a")
 
 func _on_target_lost() -> void:
 	movement_component.resume()

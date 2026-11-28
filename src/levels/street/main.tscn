@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cy7ac24beiw1v" path="res://src/levels/money_spawner/currency_spawner.tscn" id="3_pja8f"]
 [ext_resource type="Resource" uid="uid://xcni02wd2uis" path="res://src/towers/resources/generator_tower.tres" id="4_3rry2"]
 [ext_resource type="Resource" uid="uid://pl02ui212sxk" path="res://src/levels/street/resources/wave/street_waves.tres" id="5_824ea"]
+[ext_resource type="Resource" uid="uid://mwo5p7byy6fx" path="res://src/towers/resources/block_tower_data.tres" id="5_g7qff"]
 [ext_resource type="PackedScene" uid="uid://dib7udbsyklcn" path="res://src/levels/money_spawner/currency/currency.tscn" id="6_pja8f"]
 [ext_resource type="PackedScene" uid="uid://ct3legr8dcusl" path="res://src/ui/shop_bar/shop_bar.tscn" id="8_l20xl"]
 [ext_resource type="Script" uid="uid://da785glq2wxi5" path="res://src/levels/manager/level_manager.gd" id="8_wtgkk"]
@@ -23,7 +24,7 @@ size = Vector2(28, 200)
 
 [node name="main" type="Node2D" unique_id=935161253]
 script = ExtResource("1_yaeqf")
-level_towers = Array[ExtResource("10_t1l06")]([ExtResource("3_7c5if"), ExtResource("4_3rry2"), ExtResource("14_wtgkk")])
+level_towers = Array[ExtResource("10_t1l06")]([ExtResource("4_3rry2"), ExtResource("14_wtgkk"), ExtResource("5_g7qff"), ExtResource("3_7c5if")])
 shop_bar_scene = ExtResource("8_l20xl")
 currency_counter_scene = ExtResource("10_3rry2")
 metadata/_edit_horizontal_guides_ = [-34.0]
