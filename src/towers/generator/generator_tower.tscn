@@ -17,7 +17,6 @@ texture = ExtResource("4_sprplace")
 [node name="CurrencyGeneratorComponent" type="Node2D" parent="." unique_id=1513892319]
 script = ExtResource("2_gencmp")
 currency_scene = ExtResource("3_curscene")
-debug = true
 
 [node name="GeneratorSpawnArea" type="Area2D" parent="CurrencyGeneratorComponent" unique_id=1408541771]
 
