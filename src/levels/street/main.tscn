@@ -51,7 +51,7 @@ layer = 0
 script = ExtResource("12_1knsd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Game/DefeatZone" unique_id=2001885061]
-position = Vector2(85, 160)
+position = Vector2(92, 160)
 shape = SubResource("RectangleShape2D_g7qff")
 
 [node name="GridComponent" parent="Game" unique_id=575331148 instance=ExtResource("1_havfo")]

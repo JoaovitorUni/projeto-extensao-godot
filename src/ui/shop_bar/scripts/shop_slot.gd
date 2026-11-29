@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func _update_visuals() -> void:
 	if not tower_data: return
-	cost_label.text = str(tower_data.cost) + " "
+	cost_label.text = str(tower_data.cost)
 	if tower_data.slot_texture:
 		texture_normal = tower_data.slot_texture
 
