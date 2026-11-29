@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bjqnlch85d8c3"]
+
+[ext_resource type="Script" uid="uid://5louc47tawpn" path="res://src/ui/victory_modal/scripts/victory_modal.gd" id="1_victory_modal"]
+[ext_resource type="FontFile" uid="uid://b6kkg05oe0oaw" path="res://assets/fonts/PressStart2P.ttf" id="2_title_font"]
+[ext_resource type="FontFile" uid="uid://doe3rf7lyff5r" path="res://assets/fonts/PublicPixel.ttf" id="3_body_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.11, 0.12, 0.18, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.78, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="VictoryModal" type="Control" unique_id=1129789101]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_victory_modal")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1104831705]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1977997178]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalPanel" type="PanelContainer" parent="CenterContainer" unique_id=2145872039]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/ModalPanel" unique_id=875881599]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/ModalPanel/VBoxContainer" unique_id=78713909]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_title_font")
+theme_override_font_sizes/font_size = 14
+text = "VITORIA"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="CenterContainer/ModalPanel/VBoxContainer" unique_id=2009921069]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("3_body_font")
+theme_override_font_sizes/font_size = 8
+text = "Esse foi Protected City, obrigado por jogar!"
+horizontal_alignment = 1
+autowrap_mode = 2
