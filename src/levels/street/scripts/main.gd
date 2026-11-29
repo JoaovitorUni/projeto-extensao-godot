@@ -7,6 +7,7 @@ extends Node2D
 # TODO: Remover isso ao componentizar.
 @export var shop_bar_scene: PackedScene
 @export var currency_counter_scene: PackedScene
+@export var defeat_modal_scene: PackedScene
 
 @onready var wave_manager = $WaveManager
 
@@ -60,3 +61,7 @@ func _build_level_ui() -> void:
 	var currency_counter_instance = currency_counter_scene.instantiate() as CurrencyCounter
 	currency_counter_instance.position = Vector2(16, 4)
 	GameLayers.add_child_ui(currency_counter_instance)
+
+	if defeat_modal_scene:
+		var defeat_modal_instance = defeat_modal_scene.instantiate() as DefeatModal
+		GameLayers.add_child_overlay(defeat_modal_instance)

@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cyhnwdoxqdun3" path="res://src/levels/wave/wave_manager.tscn" id="11_wave"]
 [ext_resource type="Script" uid="uid://y0gr5v5wmld1" path="res://src/levels/manager/defeat_zone.gd" id="12_1knsd"]
 [ext_resource type="Resource" uid="uid://dgxgss4tkueig" path="res://src/towers/resources/shooter_tower.tres" id="14_wtgkk"]
+[ext_resource type="PackedScene" path="res://src/ui/defeat_modal/defeat_modal.tscn" id="15_defeat"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g7qff"]
 size = Vector2(28, 200)
@@ -26,6 +27,7 @@ script = ExtResource("1_yaeqf")
 level_towers = Array[ExtResource("10_t1l06")]([ExtResource("4_3rry2"), ExtResource("14_wtgkk"), ExtResource("5_g7qff"), ExtResource("3_7c5if")])
 shop_bar_scene = ExtResource("8_l20xl")
 currency_counter_scene = ExtResource("10_3rry2")
+defeat_modal_scene = ExtResource("15_defeat")
 metadata/_edit_horizontal_guides_ = [-34.0]
 
 [node name="Backgroud" type="Sprite2D" parent="." unique_id=2132611659]
