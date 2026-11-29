@@ -1,17 +1,21 @@
 [gd_scene format=3 uid="uid://t5ab18p0twhy"]
 
 [ext_resource type="Script" uid="uid://db23ed3t33and" path="res://src/ui/shop_bar/scripts/shop_slot.gd" id="1_igsi3"]
+[ext_resource type="FontFile" uid="uid://doe3rf7lyff5r" path="res://assets/fonts/PublicPixel.ttf" id="2_ay1l0"]
 
 [node name="ShopSlot" type="TextureButton" unique_id=1725606293]
 script = ExtResource("1_igsi3")
 
 [node name="CostLabel" type="Label" parent="." unique_id=1921946071]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = 22.0
+offset_right = -2.0
+offset_bottom = 30.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ay1l0")
+theme_override_font_sizes/font_size = 6
 horizontal_alignment = 2
-vertical_alignment = 2
