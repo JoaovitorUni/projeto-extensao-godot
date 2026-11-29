@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://bq0285rpia4b7" path="res://src/components/combat/cooldown_component.gd" id="2_nxwmu"]
 [ext_resource type="PackedScene" uid="uid://dib7udbsyklcn" path="res://src/levels/money_spawner/currency/currency.tscn" id="3_curscene"]
 [ext_resource type="Texture2D" uid="uid://jwkhhaalica3" path="res://assets/sprites/towers/generator-idle.png" id="3_nxwmu"]
+[ext_resource type="Script" uid="uid://dpdh1qc0w5xju" path="res://src/components/combat/health_component.gd" id="3_ok7ac"]
+[ext_resource type="Script" uid="uid://6vv3q7qnihe6" path="res://src/components/combat/hurtbox_component.gd" id="8_wlx6b"]
 
 [sub_resource type="Animation" id="Animation_nxwmu"]
 length = 0.001
@@ -200,12 +202,21 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pjno"]
 size = Vector2(40, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_agpwn"]
+size = Vector2(23, 26)
+
 [node name="GeneratorTower" type="Node2D" unique_id=39043973]
 script = ExtResource("1_gentower")
 
 [node name="CooldownComponent" type="Node" parent="." unique_id=1574389810]
 script = ExtResource("2_nxwmu")
 metadata/_custom_type_script = "uid://bq0285rpia4b7"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1506815348]
+unique_name_in_owner = true
+script = ExtResource("3_ok7ac")
+max_health = 0.0
+metadata/_custom_type_script = "uid://dpdh1qc0w5xju"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=249302580]
 libraries/ = SubResource("AnimationLibrary_nxwmu")
@@ -222,3 +233,12 @@ currency_scene = ExtResource("3_curscene")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CurrencyGeneratorComponent/GeneratorSpawnArea" unique_id=1821143347]
 shape = SubResource("RectangleShape2D_0pjno")
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=449482171]
+unique_name_in_owner = true
+script = ExtResource("8_wlx6b")
+metadata/_custom_type_script = "uid://6vv3q7qnihe6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1080499087]
+position = Vector2(-1.5, 3)
+shape = SubResource("RectangleShape2D_agpwn")

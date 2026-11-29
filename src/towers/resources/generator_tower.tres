@@ -10,6 +10,7 @@ script = ExtResource("1_xib51")
 currency_value = 25
 generation_interval = 7.0
 name = "Generator Tower"
+max_health = 100.0
 scene = ExtResource("1_tiofs")
 cost = 50
 texture = ExtResource("4_pmsmb")
