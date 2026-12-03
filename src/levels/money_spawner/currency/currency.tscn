@@ -41,7 +41,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ukmhj"]
-size = Vector2(32, 32)
+size = Vector2(27, 27)
 
 [node name="Currency" type="Node2D" unique_id=1477004105]
 script = ExtResource("1_6lcsy")
@@ -57,4 +57,5 @@ script = ExtResource("3_wlsgi")
 value = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=722706296]
+position = Vector2(-1.5, -0.5)
 shape = SubResource("RectangleShape2D_ukmhj")
