@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://y0gr5v5wmld1" path="res://src/levels/manager/defeat_zone.gd" id="12_1knsd"]
 [ext_resource type="Resource" uid="uid://dgxgss4tkueig" path="res://src/towers/resources/shooter_tower.tres" id="14_wtgkk"]
 [ext_resource type="PackedScene" path="res://src/ui/defeat_modal/defeat_modal.tscn" id="15_defeat"]
-[ext_resource type="PackedScene" path="res://src/ui/victory_modal/victory_modal.tscn" id="16_victory"]
+[ext_resource type="PackedScene" uid="uid://bjqnlch85d8c3" path="res://src/ui/victory_modal/victory_modal.tscn" id="16_victory"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g7qff"]
 size = Vector2(28, 200)

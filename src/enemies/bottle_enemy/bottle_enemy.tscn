@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://dt66hpca3qfru"]
+
+[ext_resource type="Script" uid="uid://dpdh1qc0w5xju" path="res://src/components/combat/health_component.gd" id="1_cxqnl"]
+[ext_resource type="Script" uid="uid://cg5iygcwhuls1" path="res://src/enemies/bottle_enemy/bottle_enemy.gd" id="1_nvgyo"]
+[ext_resource type="Script" uid="uid://nk8x1jkqivyh" path="res://src/components/movement/linear_movement_component.gd" id="2_nvgyo"]
+[ext_resource type="Texture2D" uid="uid://c5g6synuqby12" path="res://assets/sprites/enemies/bottle-enemy-attack.png" id="3_3xmiu"]
+[ext_resource type="Texture2D" uid="uid://bm007xexnuagy" path="res://assets/sprites/enemies/bottle-enemy-walk.png" id="4_8to81"]
+[ext_resource type="Script" uid="uid://c8wgejtq2j4rq" path="res://src/components/combat/attack_component.gd" id="5_nmuba"]
+[ext_resource type="Script" uid="uid://6vv3q7qnihe6" path="res://src/components/combat/hurtbox_component.gd" id="6_mluch"]
+
+[sub_resource type="Animation" id="Animation_1trsv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+
+[sub_resource type="Animation" id="Animation_um3ww"]
+resource_name = "attack_anim"
+loop_mode = 1
+step = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+
+[sub_resource type="Animation" id="Animation_rc8pw"]
+resource_name = "walk_anim"
+length = 0.666
+loop_mode = 1
+step = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166, 0.333, 0.499),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%HurtboxComponent/../AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nvgyo"]
+_data = {
+&"RESET": SubResource("Animation_1trsv"),
+&"attack_anim": SubResource("Animation_um3ww"),
+&"walk_anim": SubResource("Animation_rc8pw")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7pnj"]
+atlas = ExtResource("3_3xmiu")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axudf"]
+atlas = ExtResource("3_3xmiu")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ay4y"]
+atlas = ExtResource("3_3xmiu")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbtra"]
+atlas = ExtResource("3_3xmiu")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ju7dx"]
+atlas = ExtResource("4_8to81")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_him3t"]
+atlas = ExtResource("4_8to81")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgavi"]
+atlas = ExtResource("4_8to81")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w36db"]
+atlas = ExtResource("4_8to81")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_34c41"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7pnj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axudf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ay4y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbtra")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ju7dx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_him3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgavi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w36db")
+}],
+"loop": false,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_op6pj"]
+size = Vector2(2, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sevkl"]
+size = Vector2(24.5, 32)
+
+[node name="BottleEnemy" type="Node2D" unique_id=2066478944]
+script = ExtResource("1_nvgyo")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2132196569]
+unique_name_in_owner = true
+script = ExtResource("1_cxqnl")
+max_health = 0.0
+metadata/_custom_type_script = "uid://dpdh1qc0w5xju"
+
+[node name="LinearMovementComponent" type="Node" parent="." unique_id=465908532]
+unique_name_in_owner = true
+script = ExtResource("2_nvgyo")
+metadata/_custom_type_script = "uid://nk8x1jkqivyh"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1379970709]
+root_node = NodePath("../HurtboxComponent/CollisionShape2D")
+libraries/ = SubResource("AnimationLibrary_nvgyo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1263666248]
+sprite_frames = SubResource("SpriteFrames_34c41")
+animation = &"walk"
+
+[node name="AttackComponent" type="Area2D" parent="." unique_id=2092740664]
+unique_name_in_owner = true
+script = ExtResource("5_nmuba")
+faction = 1
+metadata/_custom_type_script = "uid://c8wgejtq2j4rq"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackComponent" unique_id=1549393977]
+shape = SubResource("RectangleShape2D_op6pj")
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1180050496]
+unique_name_in_owner = true
+script = ExtResource("6_mluch")
+faction = 1
+metadata/_custom_type_script = "uid://6vv3q7qnihe6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=332904563]
+position = Vector2(-0.25, 0)
+shape = SubResource("RectangleShape2D_sevkl")

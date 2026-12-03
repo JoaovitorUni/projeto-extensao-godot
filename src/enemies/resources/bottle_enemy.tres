@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://84ore5qbegee"]
+
+[ext_resource type="PackedScene" uid="uid://dt66hpca3qfru" path="res://src/enemies/bottle_enemy/bottle_enemy.tscn" id="1_slt1a"]
+[ext_resource type="Script" uid="uid://bcxcapnbqah84" path="res://src/enemies/definitions/enemy_data.gd" id="2_g4o2u"]
+[ext_resource type="Texture2D" uid="uid://dg87cqfcqfxis" path="res://assets/sprites/enemies/bottle-enemy.png" id="3_ajptt"]
+
+[resource]
+script = ExtResource("2_g4o2u")
+name = "Bottle Enemy"
+scene = ExtResource("1_slt1a")
+spawn_cost = 5
+attack_range = 12.0
+texture = ExtResource("3_ajptt")
+metadata/_custom_type_script = "uid://bcxcapnbqah84"
