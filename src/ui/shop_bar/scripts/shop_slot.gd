@@ -1,6 +1,10 @@
 extends TextureButton
 class_name ShopSlot
 
+const AFFORDABLE_MODULATE := Color.WHITE
+
+@export var unaffordable_modulate: Color = Color(0.5, 0.5, 0.5, 1.0)
+
 @onready var cost_label: Label = $CostLabel
 
 var tower_data: TowerData
@@ -12,6 +16,12 @@ func setup(data: TowerData) -> void:
 	custom_minimum_size = Vector2(48, 32)
 
 	_update_visuals()
+
+func update_affordability(current_currency: int) -> void:
+	if not tower_data:
+		return
+	var can_afford := current_currency >= tower_data.cost
+	modulate = AFFORDABLE_MODULATE if can_afford else unaffordable_modulate
 
 func _ready() -> void:
 	self.button_down.connect(_on_button_down)
