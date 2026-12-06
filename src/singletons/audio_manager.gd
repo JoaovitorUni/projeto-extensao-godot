@@ -1,7 +1,9 @@
 extends Node
 
 const BACKGROUND_MUSIC_PATH: String = "res://assets/sounds/background.mp3"
-const DEFAULT_MUSIC_VOLUME_DB: float = -8.0
+const CURRENCY_COLLECT_SFX: AudioStream = preload("res://assets/sounds/currency-collect.wav")
+const DEFAULT_MUSIC_VOLUME_DB: float = 0.0
+const DEFAULT_SFX_VOLUME_DB: float = 0.0
 
 var _music_player: AudioStreamPlayer
 
@@ -9,6 +11,7 @@ var _music_player: AudioStreamPlayer
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_music_player()
+	GameEvents.currency_collected.connect(_on_currency_collected)
 	play_background_music()
 
 
@@ -38,6 +41,20 @@ func stop_background_music() -> void:
 func set_music_volume_db(volume_db: float) -> void:
 	if _music_player:
 		_music_player.volume_db = volume_db
+
+
+func play_sfx(stream: AudioStream, volume_db: float = DEFAULT_SFX_VOLUME_DB) -> void:
+	assert(stream != null, "AudioManager: Stream de SFX inválido.")
+	var sfx_player := AudioStreamPlayer.new()
+	sfx_player.stream = stream
+	sfx_player.volume_db = volume_db
+	sfx_player.finished.connect(sfx_player.queue_free)
+	add_child(sfx_player)
+	sfx_player.play()
+
+
+func _on_currency_collected(_value: int) -> void:
+	play_sfx(CURRENCY_COLLECT_SFX)
 
 
 func _on_music_finished() -> void:
