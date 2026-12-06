@@ -1,7 +1,7 @@
 extends PanelContainer
 class_name CurrencyCounter
 
-@onready var amount_label: Label = $HBoxContainer/AmountLabel
+@onready var amount_label: Label = $HBoxContainer/MarginContainer/AmountLabel
 
 func _ready() -> void:
 	GameEvents.currency_changed.connect(_on_currency_changed)

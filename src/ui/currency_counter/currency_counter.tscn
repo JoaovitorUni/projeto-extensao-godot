@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://d1cxrm5wjkpk6" path="res://src/ui/currency_counter/scripts/currency_counter.gd" id="1_snwxb"]
 [ext_resource type="Texture2D" uid="uid://750jo5wwwpbx" path="res://assets/levels/currency.png" id="2_mb2t0"]
+[ext_resource type="FontFile" uid="uid://ksjf7nllsk1a" path="res://assets/fonts/upheavtt.ttf" id="3_lnl3k"]
 
 [node name="CurrencyCounter" type="PanelContainer" unique_id=105132266]
-custom_minimum_size = Vector2(64, 0)
+offset_right = 48.0
+offset_bottom = 20.0
 script = ExtResource("1_snwxb")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1185961765]
 layout_mode = 2
+theme_override_constants/separation = 4
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1774182366]
 custom_minimum_size = Vector2(24, 0)
@@ -16,11 +19,18 @@ layout_mode = 2
 texture = ExtResource("2_mb2t0")
 expand_mode = 1
 stretch_mode = 5
+flip_h = true
 
-[node name="AmountLabel" type="Label" parent="HBoxContainer" unique_id=1819702057]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=715379356]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="AmountLabel" type="Label" parent="HBoxContainer/MarginContainer" unique_id=1819702057]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.972549, 0.78431374, 0.25490198, 1)
+theme_override_fonts/font = ExtResource("3_lnl3k")
+theme_override_font_sizes/font_size = 20
 text = "100"
 horizontal_alignment = 1
 vertical_alignment = 1
