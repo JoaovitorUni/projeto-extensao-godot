@@ -20,6 +20,8 @@ func _ready() -> void:
 	GameLayers.setup($Game, $UI, $Overlay, %TowersContainer, %EnemiesContainer, %ProjectilesContainer)
 	GameEvents.tower_purchase_approved.connect(_on_tower_purchase_approved)
 	GameEvents.tower_grabbed.connect(_on_tower_grabbed)
+	GameEvents.level_victory.connect(_on_level_ended)
+	GameEvents.level_defeat.connect(_on_level_ended)
 	_build_level_ui()
 
 	_wave_start_timer = Timer.new()
@@ -49,6 +51,14 @@ func _on_tower_dropped() -> void:
 	_grabbed_tower = false
 	GameEvents.tower_dropped.emit()
 
+func _on_level_ended() -> void:
+	if _grabbed_tower:
+		_on_tower_dropped()
+	clear_currencies()
+
+func clear_currencies() -> void:
+	get_tree().call_group(Currency.CURRENCY_GROUP, "destroy")
+
 # TODO: Componentizar construção da UI.
 func _build_level_ui() -> void:
 	if not shop_bar_scene or not currency_counter_scene:
@@ -67,8 +77,8 @@ func _build_level_ui() -> void:
 
 	if defeat_modal_scene:
 		var defeat_modal_instance := defeat_modal_scene.instantiate()
-		GameLayers.add_child_overlay(defeat_modal_instance)
+		GameLayers.add_child_ui(defeat_modal_instance)
 
 	if victory_modal_scene:
 		var victory_modal_instance := victory_modal_scene.instantiate()
-		GameLayers.add_child_overlay(victory_modal_instance)
+		GameLayers.add_child_ui(victory_modal_instance)
