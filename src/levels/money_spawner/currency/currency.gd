@@ -1,11 +1,16 @@
 extends Node2D
 class_name Currency
 
+const CURRENCY_GROUP: String = "currencies"
+
 @export var fall_speed: float = 40.0
 @export var lifetime: float = 5.0
 
 var _target_y: float = 0.0
 var _has_landed: bool = false
+
+func _ready() -> void:
+	add_to_group(CURRENCY_GROUP)
 
 func _process(delta: float) -> void:
 	if not _has_landed:
