@@ -14,7 +14,10 @@ signal currency_changed(new_currency: int)
 signal currency_generated(value: int)
 
 signal enemy_spawned(enemy_node: Node)
+signal enemy_hit
 signal enemy_died(enemy_node: Node)
+
+signal projectile_launched
 
 signal wave_started(wave_index: int, is_flag_wave: bool)
 signal wave_completed(wave_index: int)

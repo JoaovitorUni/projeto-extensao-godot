@@ -21,3 +21,4 @@ func launch() -> void:
 	projectile_instance.global_position = launch_pos
 
 	GameLayers.add_child_projectile(projectile_instance)
+	GameEvents.projectile_launched.emit()
