@@ -11,6 +11,7 @@ extends Node2D
 @export var victory_modal_scene: PackedScene
 
 @onready var wave_manager = $WaveManager
+@onready var economy_component: EconomyComponent = $EconomyComponent
 
 var _grabbed_tower: bool = false
 var _wave_start_timer: Timer
@@ -57,7 +58,8 @@ func _build_level_ui() -> void:
 	var shop_instance = shop_bar_scene.instantiate() as ShopBar
 	shop_instance.position = Vector2(16, 30)
 	GameLayers.add_child_ui(shop_instance)
-	shop_instance.setup(level_towers)
+	var initial_currency: int = economy_component.get_current_currency() if economy_component else 0
+	shop_instance.setup(level_towers, initial_currency)
 
 	var currency_counter_instance = currency_counter_scene.instantiate() as CurrencyCounter
 	currency_counter_instance.position = Vector2(16, 4)
