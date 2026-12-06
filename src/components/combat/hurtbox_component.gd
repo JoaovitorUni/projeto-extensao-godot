@@ -16,3 +16,5 @@ func _ready() -> void:
 func take_damage(amount: float) -> void:
 	if health_component and not health_component.is_dead:
 		health_component.take_damage(amount)
+		if faction == GameLayers.Faction.ENEMY:
+			GameEvents.enemy_hit.emit()
